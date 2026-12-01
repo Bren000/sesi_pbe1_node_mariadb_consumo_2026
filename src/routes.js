@@ -1,0 +1,27 @@
+
+const express = require('express');
+const router = express.Router();
+
+const usuario = require('./controllers/usuario');
+const consumo = require('./controllers/consumo');
+
+// Rotas de usuario
+router.get('/usuarios', usuario.listar);
+router.get('/usuarios/:id', usuario.buscar);
+router.post('/usuarios', usuario.cadastrar);
+router.put('/usuarios/:id', usuario.atualizar);
+router.delete('/usuarios/:id', usuario.excluir);
+
+router.post('/login', usuario.login);
+
+// Rotas de consumo
+router.get('/consumos', consumo.listar);
+router.get('/consumos/:id', consumo.buscar);
+router.post('/consumos', consumo.cadastrar);
+router.put('/consumos/:id', consumo.atualizar);
+router.delete('/consumos/:id', consumo.excluir);
+
+// Resumo de consumo
+router.get('/consumos/resumo/media', consumo.media);
+
+module.exports = router;
